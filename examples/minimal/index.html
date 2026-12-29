@@ -8,28 +8,72 @@
     <section class="oas-main oas-stack">
       <h1>Bookmark Library</h1>
       <label for="query">Search by title</label>
-      <input id="query" type="search" class="oas-field" />
+      <div class="oas-search">
+        <input
+          id="query"
+          type="search"
+          class="oas-field"
+          placeholder="Title keywords"
+        />
+        <button
+          type="button"
+          class="oas-btn"
+          data-kind="icon"
+          aria-label="Clear search"
+          hidden
+        >
+          ×
+        </button>
+      </div>
       <output aria-live="polite">2 bookmarks</output>
       <ul class="oas-list">
         <li class="oas-row">
-          <a href="https://developer.mozilla.org/">MDN Web Docs</a>
+          <a class="oas-touch-link" href="https://developer.mozilla.org/"
+            >MDN Web Docs</a
+          >
         </li>
-        <li class="oas-row"><a href="https://www.w3.org/">W3C</a></li>
+        <li class="oas-row">
+          <a class="oas-touch-link" href="https://www.w3.org/">W3C</a>
+        </li>
       </ul>
     </section>
   </main>
   <script>
-    const query = document.querySelector("#query");
-    query.addEventListener("input", () => {
-      let count = 0;
-      for (const row of document.querySelectorAll(".oas-list li")) {
-        row.hidden = !row.textContent
-          .toLowerCase()
-          .includes(query.value.trim().toLowerCase());
-        if (!row.hidden) count++;
+    (() => {
+      const root = document.currentScript.previousElementSibling;
+      const query = root.querySelector("input");
+      const clear = root.querySelector("button");
+      function filter() {
+        const text = query.value.trim().toLowerCase();
+        let count = 0;
+        for (const row of root.querySelectorAll(".oas-list li")) {
+          row.hidden = !row
+            .querySelector("a")
+            .textContent.toLowerCase()
+            .includes(text);
+          if (!row.hidden) count++;
+        }
+        clear.hidden = !query.value;
+        root.querySelector("output").textContent = count
+          ? count + (count === 1 ? " bookmark" : " bookmarks")
+          : "No matching titles. Try another search.";
       }
-      document.querySelector("output").textContent =
-        count + " bookmark" + (count === 1 ? "" : "s");
-    });
+      let composing = false;
+      query.addEventListener("compositionstart", () => {
+        composing = true;
+      });
+      query.addEventListener("compositionend", () => {
+        composing = false;
+        filter();
+      });
+      query.oninput = (event) => {
+        if (!composing && !event.isComposing) filter();
+      };
+      clear.onclick = () => {
+        query.value = "";
+        query.focus();
+        filter();
+      };
+    })();
   </script>
 </html>

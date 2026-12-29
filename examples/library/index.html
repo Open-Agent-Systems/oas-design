@@ -49,14 +49,23 @@
         </header>
         <section id="library">
           <div class="oas-bar">
-            <label class="search oas-grow"
-              ><span data-icon="search"></span
+            <div class="oas-search search oas-grow">
+              <span data-icon="search"></span
               ><input
                 class="oas-field"
                 type="search"
                 aria-label="Search by title"
                 placeholder="Search by title"
-            /></label>
+              /><button
+                type="button"
+                class="oas-btn"
+                data-kind="icon"
+                aria-label="Clear search"
+                hidden
+              >
+                ×
+              </button>
+            </div>
             <select class="oas-field" aria-label="Sort bookmarks">
               <option>Newest first</option>
               <option>Title A–Z</option>
@@ -128,7 +137,7 @@
       <li class="oas-row">
         <span class="tile" aria-hidden="true"></span>
         <div class="oas-grow">
-          <a rel="noreferrer" target="_blank"></a>
+          <a class="oas-touch-link" rel="noreferrer" target="_blank"></a>
           <div class="oas-muted"></div>
         </div>
         <span class="tag"></span>

@@ -2,6 +2,8 @@
 
 [完整工作台 / Workspace markup](../examples/library/index.html) · [行为 / Behavior](../examples/library/demo.js) · [布局 / Architecture](architecture/README.md)
 
+## 基础变量 / Tokens
+
 把覆盖规则放在 oas.css 之后，同时检查两种主题。
 Load overrides after oas.css and test both themes.
 
@@ -29,7 +31,18 @@ Load overrides after oas.css and test both themes.
 | Interaction 交互 | `--oas-hover` rows 列表行, `--oas-focus` focus ring 焦点环, `--oas-selected` selection 选中背景 |
 | Density 密度 | Default 默认 40px, `data-density="compact"` 34px, coarse pointer or ≤700px 触控或小屏 44px minimum control height 最小控件高度 |
 
-## 组合 / Compose
+## 组件 / Components
+
+- 只需新外观时，给原生控件加 `.oas-field` 或 `.oas-btn`。需要清空按钮时，按[最小页](../examples/minimal/index.html)把搜索框和带名称的图标按钮放进 `.oas-search`，同时接入清空与焦点逻辑。容器会隐藏浏览器自带的清除按钮。
+  Use field and button classes on native controls. For explicit clearing, copy both the search wrapper and its handlers from the minimal page. This wrapper hides the browser cancel control.
+- 给单独的标题链接加 `.oas-touch-link` 可在触控或小屏下获得至少 44px 的高度。段落内的行内链接无需该类。
+  Opt into a 44px minimum height for standalone title links on touch or small screens. Leave inline prose links unmodified.
+- 复制最小页时，脚本紧跟容器，保留标签和输入框的唯一 ID 配对。嵌入已有 main 时可把示例 main 换为 section。工作台的 demo.css 和 demo.js 仅供整页演示。
+  Keep the inline script immediately after its container and use unique label/input ID pairs. Replace main with section inside an existing main. The workspace CSS and JS are standalone demo files.
+- 搜索只比较标题和去除首尾空白的查询，双方均转为小写。保留原标题。组词时等待 compositionend，空查询恢复当前分组。减少动态效果偏好下按钮不再下移。
+  Compare lowercase titles with the trimmed lowercase query. Preserve original titles. Wait for compositionend before filtering and restore the group on an empty query. Reduced motion suppresses button movement.
+
+## 组合模式 / Patterns
 
 ```html
 <div class="oas">

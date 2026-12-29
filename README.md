@@ -12,7 +12,7 @@ Scoped CSS and native HTML for compact web workspaces. No runtime dependencies.
 在空目录执行下方命令，或从 GitHub 下载 ZIP 解压。用现代浏览器直接打开
 [个人书签库](examples/library/index.html)，无需构建或启动服务。
 输入 ` CSS ` 应只看到 CSS Grid Layout，输入域名 `developer.mozilla.org` 应为零条。
-清空恢复全部。切换收藏、分类、排序、深色与密度，或添加书签。刷新会重置数据。
+组词结束后再筛选。用清空按钮恢复当前分组全部结果，焦点回到搜索框。切换收藏、分类、排序、深色与密度，或添加书签。刷新会重置数据。
 Assistant 仅在当前页面检索标题，点击结果会打开外站。
 
 ## Quick start
@@ -20,7 +20,7 @@ Assistant 仅在当前页面检索标题，点击结果会打开外站。
 Run in a fresh directory or extract a GitHub ZIP. Open
 [Bookmark Library](examples/library/index.html) directly in a modern browser.
 No build or server is needed. Search for ` CSS ` to find CSS Grid Layout alone.
-The hostname `developer.mozilla.org` returns zero matches. Clear to reset.
+The hostname `developer.mozilla.org` returns zero matches. Filtering waits for IME composition to finish. Clear search resets the current group and focuses the field.
 Try starring, filtering, sorting, switching themes and adding a bookmark.
 Reload resets changes. Assistant searches titles in memory. Following a link opens an external site.
 
@@ -45,6 +45,21 @@ and update its stylesheet path to `./oas.css`.
 </section>
 ```
 
+### 复制可运行的最小页 / Copy a working page
+
+在仓库根目录运行以下 POSIX 命令，打开输出目录中的 index.html，输入 mdn 可见一条结果。
+Run from the repository root in a POSIX shell. Open index.html in the printed directory and type mdn for one match.
+
+```sh
+mkdir -p .check
+sample=$(mktemp -d .check/page.XXXXXX)
+cp oas.css "$sample/"
+sed 's|../../oas.css|./oas.css|' examples/minimal/index.html > "$sample/index.html"
+echo "$sample"
+```
+
+[变量、组件与组合模式 / Tokens, components and patterns](docs/README.md) · [完整工作台 / Full demo](examples/library/index.html)
+
 ## 验证 / Verify
 
 手动检查上述查询和 Tab → Add bookmark → Enter → Esc 的焦点返回。
@@ -65,6 +80,9 @@ NODE_PATH="$target/node_modules" node tests/smoke.cjs "$target/node_modules/oas-
 ```
 
 ## 升级与贡献 / Upgrades and contributions
+
+已有选择器保留。触控或 ≤700px 下表单字段至少 16px，检查工具栏换行。搜索清空和触控链接需选用新类。
+Existing selectors remain. Check toolbar wrapping with the new 16px field font minimum on coarse pointers or at ≤700px. Clear buttons and enlarged title links are opt-in.
 
 用提交 SHA 固定来源。升级前对比样式和示例，替换 CSS 后复测自定义颜色、键盘与窄屏。
 提交 PR 时请附复现步骤、验证结果和受影响视图的截图。0.0.0 仅供本地打包。

@@ -31,7 +31,7 @@ body {
 }
 nav small,
 .legend {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.03em;
 }
@@ -41,7 +41,7 @@ nav small {
 }
 nav b {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
 }
 .dot {
@@ -72,6 +72,7 @@ header {
   position: relative;
 }
 .search span {
+  pointer-events: none;
   position: absolute;
   top: 50%;
   left: 13px;
@@ -116,7 +117,7 @@ header {
 }
 .oas-row .oas-muted,
 footer {
-  font-size: 13px;
+  font-size: 14px;
 }
 .tag {
   width: 110px;
@@ -197,5 +198,23 @@ dialog label {
   }
   .legend {
     margin-top: 14px;
+  }
+}
+
+.oas[data-theme="dark"] .oas-row button[aria-pressed="true"] {
+  color: #ffc356;
+}
+.oas-row a {
+  white-space: pre-wrap;
+  unicode-bidi: isolate;
+}
+@media (pointer: coarse), (max-width: 700px) {
+  .oas .oas-row {
+    padding-block: var(--oas-unit) calc(2 * var(--oas-unit));
+  }
+}
+@media (max-width: 380px) {
+  #library select {
+    width: 100%;
   }
 }

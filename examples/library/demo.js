@@ -131,6 +131,10 @@ function render() {
   $("output").textContent =
     rows.length + (rows.length === 1 ? " bookmark" : " bookmarks");
   $("#empty").hidden = !!rows.length;
+  $("#empty").textContent = query.value.trim()
+    ? "No matching titles. Clear your search or try a different title."
+    : "No starred bookmarks yet. Star a title in All bookmarks.";
+  $(".oas-search button").hidden = !query.value;
   list.replaceChildren();
   rows.forEach((item, index) => {
     const row = $("template").content.firstElementChild.cloneNode(true);
@@ -155,7 +159,23 @@ function render() {
     list.append(row);
   });
 }
-query.oninput = sort.onchange = render;
+let composing = false;
+query.addEventListener("compositionstart", () => {
+  composing = true;
+});
+query.addEventListener("compositionend", () => {
+  composing = false;
+  render();
+});
+query.oninput = (event) => {
+  if (!composing && !event.isComposing) render();
+};
+$(".oas-search button").onclick = () => {
+  query.value = "";
+  query.focus();
+  render();
+};
+sort.onchange = render;
 navigate(view);
 for (const [id, value, off] of [
   ["theme", "dark", "light"],
@@ -194,8 +214,8 @@ $("dialog [type=button]").onclick = () => dialog.close();
 form.onsubmit = (event) => {
   event.preventDefault();
   clearErrors();
-  const title = fields.title.value.trim();
-  if (!title) return invalid(fields.title, "Enter a title.");
+  const title = fields.title.value;
+  if (!title.trim()) return invalid(fields.title, "Enter a title.");
   let url;
   try {
     url = new URL(fields.url.value);
@@ -212,7 +232,7 @@ form.onsubmit = (event) => {
     title,
     url: url.href,
     star: false,
-    mark: Array.from(title)[0].toUpperCase(),
+    mark: Array.from(title.trim())[0].toUpperCase(),
     collection: fields.collection.value,
   });
   sort.selectedIndex = 0;
