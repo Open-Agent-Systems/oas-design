@@ -32,9 +32,9 @@ git rev-parse HEAD
 
 ## 引入与配置 / Integrate and configure
 
-复制 [oas.css](oas.css) 到页面同级，在组件外包一层 `.oas`。完整搜索逻辑见
+将 [oas.css](oas.css) 和 [LICENSE](LICENSE) 一同复制到页面同级，在组件外包一层 `.oas`。完整搜索逻辑见
 [最小示例](examples/minimal/index.html)。复制该示例到同级时将 CSS 路径改为 `./oas.css`。
-Copy [oas.css](oas.css) beside your page and wrap components in `.oas`.
+Copy [oas.css](oas.css) and [LICENSE](LICENSE) beside your page and wrap components in `.oas`.
 For working search, copy the [minimal example](examples/minimal/index.html)
 and update its stylesheet path to `./oas.css`.
 
@@ -53,7 +53,7 @@ Run from the repository root in a POSIX shell. Open index.html in the printed di
 ```sh
 mkdir -p .check
 sample=$(mktemp -d .check/page.XXXXXX)
-cp oas.css "$sample/"
+cp oas.css LICENSE "$sample/"
 sed 's|../../oas.css|./oas.css|' examples/minimal/index.html > "$sample/index.html"
 echo "$sample"
 ```
@@ -75,6 +75,7 @@ target=$(mktemp -d .check/test.XXXXXX)
 npm pack --pack-destination "$target"
 printf '{}' > "$target/package.json"
 (cd "$target" && npm install --no-save --ignore-scripts ./oas-design-0.0.0.tgz playwright@1.63.0)
+cmp LICENSE "$target/node_modules/oas-design/LICENSE"
 "$target/node_modules/.bin/playwright" install chromium webkit
 NODE_PATH="$target/node_modules" node tests/smoke.cjs "$target/node_modules/oas-design"
 ```
@@ -91,3 +92,15 @@ then retest overrides, keyboard use and small screens. Include reproduction step
 checks and affected screenshots in a PR. Version 0.0.0 is for local packaging only.
 
 可选协作 / Optional companions — [OAS Standards](https://github.com/Open-Agent-Systems/oas-standards) · [OAS Skills](https://github.com/Open-Agent-Systems/oas-skills) · [OAS Design source](https://github.com/Open-Agent-Systems/oas-design)
+
+## 许可 / License
+
+已有项目可将样式和许可放在独立目录（如 `vendor/oas-design/`），避免覆盖项目自己的许可证。
+In an existing app, keep the stylesheet and license together in a directory such as `vendor/oas-design/` to preserve your own license.
+
+本仓库的原创内容采用 [MIT 许可证](LICENSE)。分发副本或实质性部分时，请保留版权和许可声明。打包或压缩 CSS 时也请随附完整的 LICENSE。第三方依赖和下游项目自行编写的内容不在此授权范围内。
+
+Original work in this repository is available under the [MIT License](LICENSE).
+Keep the copyright and permission notices in copies or substantial portions.
+Include the full LICENSE alongside bundled or minified CSS. This grant excludes
+third-party dependencies and your own downstream work.
