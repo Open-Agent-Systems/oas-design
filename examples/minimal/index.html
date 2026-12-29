@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bookmark Library</title>
+  <link rel="stylesheet" href="../../oas.css" />
+  <main class="oas">
+    <section class="oas-main oas-stack">
+      <h1>Bookmark Library</h1>
+      <label for="query">Search by title</label>
+      <input id="query" type="search" class="oas-field" />
+      <output aria-live="polite">2 bookmarks</output>
+      <ul class="oas-list">
+        <li class="oas-row">
+          <a href="https://developer.mozilla.org/">MDN Web Docs</a>
+        </li>
+        <li class="oas-row"><a href="https://www.w3.org/">W3C</a></li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const query = document.querySelector("#query");
+    query.addEventListener("input", () => {
+      let count = 0;
+      for (const row of document.querySelectorAll(".oas-list li")) {
+        row.hidden = !row.textContent
+          .toLowerCase()
+          .includes(query.value.trim().toLowerCase());
+        if (!row.hidden) count++;
+      }
+      document.querySelector("output").textContent =
+        count + " bookmark" + (count === 1 ? "" : "s");
+    });
+  </script>
+</html>

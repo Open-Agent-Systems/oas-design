@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bookmark Library · OAS Design</title>
+  <link rel="stylesheet" href="../../oas.css" />
+  <link rel="stylesheet" href="demo.css" />
+  <body class="oas">
+    <div class="oas-shell">
+      <aside class="oas-side">
+        <div class="logo"><span data-icon="book"></span> Bookmark Library</div>
+        <nav class="oas-stack" aria-label="Library">
+          <button class="oas-btn" data-kind="quiet" data-view="All bookmarks">
+            <span data-icon="grid"></span>All bookmarks
+          </button>
+          <button class="oas-btn" data-kind="quiet" data-view="Starred">
+            <span data-icon="star"></span>Starred
+          </button>
+          <button class="oas-btn" data-kind="quiet" data-view="Assistant">
+            <span data-icon="chat"></span>Assistant
+          </button>
+          <small>Collections</small>
+        </nav>
+        <div class="prefs oas-bar">
+          <button
+            class="oas-btn"
+            data-kind="quiet"
+            id="theme"
+            aria-pressed="false"
+          >
+            <span data-icon="moon"></span>Dark
+          </button>
+          <button
+            class="oas-btn"
+            data-kind="quiet"
+            id="density"
+            aria-pressed="false"
+          >
+            Compact
+          </button>
+        </div>
+      </aside>
+      <main class="oas-main oas-stack">
+        <header class="oas-bar">
+          <h1 class="oas-grow" tabindex="-1">All bookmarks</h1>
+          <button class="oas-btn" data-kind="primary" id="add">
+            <span data-icon="plus"></span>Add bookmark
+          </button>
+        </header>
+        <section id="library">
+          <div class="oas-bar">
+            <label class="search oas-grow"
+              ><span data-icon="search"></span
+              ><input
+                class="oas-field"
+                type="search"
+                aria-label="Search by title"
+                placeholder="Search by title"
+            /></label>
+            <select class="oas-field" aria-label="Sort bookmarks">
+              <option>Newest first</option>
+              <option>Title A–Z</option>
+            </select>
+          </div>
+          <div class="legend oas-muted">
+            <output aria-live="polite"></output><span>Collection</span>
+          </div>
+          <ul class="oas-list" aria-label="Bookmarks"></ul>
+          <p id="empty" hidden>
+            No matching bookmarks. Try another title or collection.
+          </p>
+        </section>
+        <section class="oas-stack" id="assistant" hidden>
+          <p>
+            Search all bookmarks by title. This assistant matches text locally
+            in this tab.
+          </p>
+          <div role="log" aria-label="Search history" class="oas-stack"></div>
+          <form class="oas-composer oas-stack">
+            <label for="prompt">Title keywords</label>
+            <textarea
+              class="oas-field"
+              id="prompt"
+              rows="2"
+              maxlength="120"
+              required
+            ></textarea>
+            <button class="oas-btn" data-kind="primary" disabled>
+              Find bookmarks
+            </button>
+          </form>
+        </section>
+        <footer class="oas-muted">
+          Changes last until you reload this page.
+        </footer>
+      </main>
+    </div>
+    <dialog class="oas-dialog" aria-labelledby="heading">
+      <form class="oas-stack" novalidate>
+        <h2 id="heading">Add bookmark</h2>
+        <label
+          >Title<input
+            class="oas-field"
+            name="title"
+            maxlength="160"
+            required
+            autofocus
+        /></label>
+        <label
+          >URL<input
+            class="oas-field"
+            name="url"
+            type="url"
+            placeholder="https://example.org"
+            required
+        /></label>
+        <label
+          >Collection<select class="oas-field" name="collection"></select
+        ></label>
+        <div role="alert" id="error" class="oas-error"></div>
+        <div class="oas-bar">
+          <button class="oas-btn" type="button">Cancel</button
+          ><button class="oas-btn" data-kind="primary">Save bookmark</button>
+        </div>
+      </form>
+    </dialog>
+    <template>
+      <li class="oas-row">
+        <span class="tile" aria-hidden="true"></span>
+        <div class="oas-grow">
+          <a rel="noreferrer" target="_blank"></a>
+          <div class="oas-muted"></div>
+        </div>
+        <span class="tag"></span>
+        <button class="oas-btn" data-kind="icon">
+          <span data-icon="star"></span>
+        </button>
+      </li>
+    </template>
+    <script src="demo.js"></script>
+  </body>
+</html>
