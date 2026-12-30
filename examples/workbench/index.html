@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>会话工作台 · OAS</title>
+<link rel="stylesheet" href="../../oas.css">
+<link rel="stylesheet" href="workbench.css">
+<body class="oas bench">
+<div id="shell">
+<div id="nav">
+<nav aria-label="项目">
+<button id="fold" aria-label="折叠项目栏" data-i="fold"></button>
+<button id="A" aria-label="项目 A" aria-pressed="true">A</button>
+<button id="B" aria-label="项目 B">B</button>
+<div class="grow"></div>
+<button id="density" aria-label="紧凑密度" data-i="list"></button>
+<button id="theme" aria-label="深色主题" data-i="moon"></button>
+</nav>
+<aside>
+<header><strong class="grow">OAS　工作台</strong><button id="dismiss" class="phone" aria-label="关闭导航" data-i="x"></button></header>
+<div class="pad">
+<h2 id="project">研发空间 / 项目 A</h2>
+<button id="sessions" data-i="chat">会话</button>
+<button id="tasks" data-i="board">任务看板</button>
+<hr>
+<div class="row modes"><button id="titles">标题</button><button id="all">全文</button></div>
+<div class="row field"><span data-i="search"></span><input type="search" id="query" placeholder="搜索会话" aria-label="搜索会话"><button id="clear" aria-label="清空" data-i="x"></button></div>
+<p class="muted" id="count" role="status"></p>
+<div id="results"></div>
+</div>
+<div class="pad foot"><button id="scenario" data-i="tune">模拟条件</button><small>离线演练 · 刷新重置</small></div>
+</aside>
+</div>
+<main>
+<header><button class="phone" id="openNav" aria-label="打开导航" data-i="list"></button><h1 class="grow" tabindex="-1"></h1><button id="switch" hidden></button><button id="inspect" data-i="panel">检查</button></header>
+<div id="body">
+<section id="chat">
+<div id="stream" tabindex="0"><article></article></div>
+<footer>
+<div id="queue"></div>
+<form>
+<textarea placeholder="输入消息，加入本地队列…" aria-label="消息" rows="2" maxlength="600"></textarea>
+<div class="row"><button type="button" data-i="board" id="linked">关联任务</button><span class="grow"></span><small>仅模拟</small><button class="primary" id="send" data-i="up" disabled>入队</button></div>
+</form>
+</footer>
+</section>
+<section id="board" hidden></section>
+<section id="panel"></section>
+</div>
+</main>
+</div>
+<dialog aria-labelledby="label"><header><h2 id="label" class="grow"></h2><button id="close" aria-label="关闭" data-i="x"></button></header><div id="content"></div></dialog>
+<script src="app.js"></script>
+</body></html>

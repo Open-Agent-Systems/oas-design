@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>历史会话 · OAS Design 公开示例</title>
+<link rel="stylesheet" href="../../oas.css">
+<link rel="stylesheet" href="../../examples/library/demo.css">
+<body class="oas">
+<div class="oas-shell">
+  <aside class="oas-side">
+    <div class="logo"><span data-icon="chat"></span>会话中心</div>
+    <nav class="oas-stack" aria-label="视图和项目"><button class="oas-btn" data-kind="quiet" data-view="0"><span data-icon="grid"></span>全部会话<b></b></button>
+<button class="oas-btn" data-kind="quiet" data-view="1"><span data-icon="star"></span>已收藏<b></b></button>
+<button class="oas-btn" data-kind="quiet" data-view="2"><span data-icon="chat"></span>待复核<b></b></button><small>项目</small>
+<button class="oas-btn" data-kind="quiet" data-project="0"><span class="dot" style="--tone:#9161e8"></span>会话中心<b></b></button>
+<button class="oas-btn" data-kind="quiet" data-project="1"><span class="dot" style="--tone:#2684db"></span>组件文档<b></b></button>
+<button class="oas-btn" data-kind="quiet" data-project="2"><span class="dot" style="--tone:#269b80"></span>示例库<b></b></button>
+</nav>
+    <div class="prefs oas-bar">
+          <button
+            class="oas-btn"
+            data-kind="quiet"
+            id="theme"
+            aria-pressed="false"
+          >
+            <span data-icon="moon"></span>深色
+          </button>
+          <button
+            class="oas-btn"
+            data-kind="quiet"
+            id="density"
+            aria-pressed="false"
+          >
+            紧凑
+          </button>
+        </div>
+
+  </aside>
+  <main class="oas-main oas-stack">
+    <header class="oas-bar"><h1 class="oas-grow" tabindex="-1">历史会话</h1><button class="oas-btn" data-kind="primary" id="guide"><span data-icon="book"></span>验收条件</button></header>
+            <section id="library">
+          <div class="oas-bar">
+            <div class="oas-search search oas-grow">
+              <span data-icon="search"></span
+              ><input
+                class="oas-field"
+                type="search" value="检索"
+                aria-label="按标题查找"
+                placeholder="按标题查找"
+              /><button
+                id="clear" type="button"
+                class="oas-btn"
+                data-kind="icon"
+                aria-label="清空搜索"
+                hidden
+              >
+                ×
+              </button>
+            </div>
+            <select class="oas-field" aria-label="排序">
+              <option>默认顺序</option>
+              <option>标题排序</option>
+            </select>
+          </div>
+          <div class="legend oas-muted">
+            <output aria-live="polite"></output><span>状态</span>
+          </div>
+          <ul class="oas-list" aria-label="结果"></ul>
+          <p id="empty" hidden>
+            没有匹配的标题，请清空搜索或换一个词。
+          </p>
+        </section>
+
+
+    <footer class="oas-muted">公开设计示例近似版 · 合成会话，仅在本页内存中检索标题。未建立索引。</footer>
+  </main>
+</div>
+<dialog id="review" class="oas-dialog" aria-labelledby="subject">
+  <form method="dialog" class="oas-stack">
+    <span class="oas-muted" id="ticket"></span><h2 id="subject"></h2><p id="goal"></p>
+    <details class="oas-details" open><summary>验收条件</summary><p id="check"></p></details>
+    <p id="note"></p><div class="oas-bar"><button class="oas-btn" data-kind="primary">关闭</button></div>
+  </form>
+</dialog>
+    <template>
+      <li class="oas-row">
+        <span class="tile" aria-hidden="true"></span>
+        <div class="oas-grow">
+          <a class="oas-touch-link" rel="noreferrer" target="_blank"></a>
+          <div class="oas-muted"></div>
+        </div>
+        <span class="tag"></span>
+        <button class="oas-btn" data-kind="icon">
+          <span data-icon="star"></span>
+        </button>
+      </li>
+    </template>
+<script>
+const $ = (selector) => document.querySelector(selector);
+const paths = {
+  book: "M5 3h14v18l-7-5-7 5z",
+  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  star: "M12 2l3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1z",
+  chat: "M3 4h18v13H9l-6 4zM8 9h8M8 13h5",
+  plus: "M12 4v16M4 12h16",
+  search: "M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0",
+  moon: "M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12z",
+};
+for (const root of [document, $("template").content]) {
+  for (const icon of root.querySelectorAll("[data-icon]")) {
+    icon.innerHTML =
+      '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="' +
+      paths[icon.dataset.icon] +
+      '"/></svg>';
+  }
+}
+
+const projects = [
+  [
+    ['在工作台检索历史会话','待复核','只匹配当前项目的会话标题。','输入「检索」命中 3 条，清空后恢复 4 条。','补测正文含「检索」的《整理周报》，确认它不会出现在结果里。'],
+    ['检索结果的键盘导航','开发中','用键盘切换结果。','Tab 聚焦，回车打开会话。','补充焦点顺序。'],
+    ['空检索词的处理','已验收','忽略首尾空格。','只输入空格显示全部。','空格与空值结果一致。'],
+    ['整理周报','已归档','正文提及检索。','正文不参与匹配。','作为反例保留。']
+  ],
+  [['检索框用法','草稿','记录清空行为。','清空后输入框聚焦。','补充窄屏示例。']],
+  [['最小检索页','草稿','给出离线页面。','本地打开即可查询。','检查资源路径。']]
+]
+
+function openReview(row,id){
+ $('#ticket').textContent=id
+ $('#subject').textContent=row[0]
+ $('#goal').textContent=row[2]
+ $('#check').textContent=row[3]
+ $('#note').textContent='评审意见 · '+row[4]
+ $('details').open=true
+ $('dialog').showModal()
+}
+$('#guide').onclick=()=>openReview(['按标题检索','','切到会话中心，选择全部会话和默认顺序。','输入「 检索 」应依次命中前三条。清空恢复四条，焦点回到搜索框。未知词应无结果。','《整理周报》仅在正文提到检索。切换项目后不应看到它。'],'合成数据 · 手工检查')
+
+
+const groups = ["会话中心", "组件文档", "示例库"]
+for (const [id, value, off] of [
+  ["theme", "dark", "light"],
+  ["density", "compact", "comfortable"],
+]) {
+  const toggle = $("#" + id);
+  toggle.onclick = () => {
+    const enabled = document.body.dataset[id] !== value;
+    document.body.dataset[id] = enabled ? value : off;
+    toggle.setAttribute("aria-pressed", enabled);
+  };
+}
+
+if(matchMedia('(prefers-color-scheme: dark)').matches) $('#theme').click()
+const query = $('.oas-search input'), sort = $('select'), list = $('.oas-list')
+const starred=new Set([projects[0][0],projects[1][0]])
+const tones=['#9161e8','#2684db','#269b80']
+let project=0, view=0
+
+function render(){
+ const source=projects[project]
+ const subsets=[source,source.filter(r=>starred.has(r)),source.filter(r=>r[1]==='待复核')]
+ for(const b of document.querySelectorAll('nav button')){
+   const group=b.hasAttribute('data-project')
+   const n=Number(group?b.dataset.project:b.dataset.view)
+   b.querySelector('b').textContent=(group?projects[n]:subsets[n]).length
+   if(group?project===n&&view===0:view===n&&view!==0) b.setAttribute('aria-current','page')
+   else b.removeAttribute('aria-current')
+   b.onclick=()=>{
+     if(group){project=n;view=0}
+     else {view=n}
+     query.value='';sort.selectedIndex=0;render()
+   }
+ }
+ $('h1').textContent=view===1?'已收藏':view===2?'待复核':project===0?'历史会话':groups[project]
+ const word=query.value.trim().toLowerCase()
+ const rows=subsets[view].filter(r=>r[0].toLowerCase().includes(word))
+ if(sort.selectedIndex)rows.sort((a,b)=>a[0].localeCompare(b[0],'zh-CN'))
+ $('output').textContent=rows.length+' 条会话'
+ $('#empty').hidden=!!rows.length
+ $('#empty').textContent=word?'没有匹配的标题，请清空搜索或换一个词。':'当前视图没有内容，试试其他分组。'
+ $('#clear').hidden=!query.value
+ list.replaceChildren()
+ rows.forEach((r,i)=>{
+   const p=project,n=projects[p].indexOf(r)
+   const id='#0'+(17+p*10+n)
+   const li=$('template').content.firstElementChild.cloneNode(true)
+   li.style.setProperty('--tone',tones[n%3])
+   li.querySelector('.tile').textContent=String(17+p*10+n)
+   const tag=li.querySelector('.tag'), dot=document.createElement('span')
+   dot.className='dot';tag.append(dot,r[1])
+   const a=li.querySelector('a')
+   a.removeAttribute('target');a.textContent=r[0]
+   a.nextElementSibling.textContent=r[2]
+   a.href='#review'
+   a.onclick=e=>{e.preventDefault();a.focus();openReview(r,id+' · '+r[1])}
+   const star=li.querySelector('button')
+   star.setAttribute('aria-label','收藏 '+r[0]);star.setAttribute('aria-pressed',starred.has(r))
+   star.onclick=()=>{
+     if(starred.has(r))starred.delete(r);else starred.add(r)
+     render()
+     const buttons=list.querySelectorAll('button')
+     ;(buttons[i]||buttons[i-1]||query).focus()
+   }
+   list.append(li)
+ })
+}
+let composing = false;
+query.addEventListener("compositionstart", () => {
+  composing = true;
+});
+query.addEventListener("compositionend", () => {
+  composing = false;
+  render();
+});
+query.oninput = (event) => {
+  if (!composing && !event.isComposing) render();
+};
+$(".oas-search button").onclick = () => {
+  query.value = "";
+  query.focus();
+  render();
+};
+sort.onchange = render;
+render()
+</script>
+</body>
+</html>

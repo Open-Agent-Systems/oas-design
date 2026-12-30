@@ -1,10 +1,56 @@
 # OAS Design
 
+[双击打开会话工作台](examples/workbench/index.html) · 搜「检索」，核对标题 3 条与全文 4 条，再看 C1 退回、C2 复审。 手机点左上角展开导航。点「检查」演练交接，点「模拟条件」触发失败或撤权。
+
+![会话检索与交付核对](docs/readme/workbench.png)
+
+本地独立使用，阅读和手工演练无需 Python。只读查询不认领，低风险小修按宿主规则自验。权限、数据及风险不明的变更须独立只读评审与指定人员验收。保留 LICENSE 与署名，记录来源、完整版本或清单摘要。升级在新目录比对，冲突沿用宿主规则，旧引用可切回。缺少授权、同轮证据或必要环境立即暂停。
+
+## 兼容示例 · 简版列表
+
 [English](#english) · [组件指南](docs/README.md) · [架构](docs/architecture/README.md) · [MIT 英文原文](LICENSE) · [中文参考译文](docs/LICENSE.zh-CN.md)
 
-用一份 CSS 和原生 HTML 搭建紧凑的 Web 工作台。适合给现有页面添加表单、列表、侧栏和弹窗。无需框架或运行时依赖，数据与交互由应用管理。
+用一份 [oas.css](oas.css) 和原生 HTML 搭建智能体工作台，用单列表检索会话，点标题打开任务审阅。
 
-## 快速开始
+![会话中心按标题检索，左侧选择项目，右侧单列表展示三条结果及状态](docs/readme/light.png)
+
+*公开设计示例近似版，沿用[个人书签库](examples/library/index.html)的布局和控件。会话均为合成数据。查看[同一视图的深色主题](docs/readme/dark.png)。*
+
+## 30 秒试用
+
+打开 [AGENTS.md](AGENTS.md) 和[设计约定与组件](DESIGN.md)，把需要的段落连同下面这段交给助手。无需 Python、安装或联网。
+
+```text
+为当前项目加一个只搜会话标题的搜索框。
+四条合成会话中，前三条标题含「检索」，《整理周报》仅正文含该词。
+输入「 检索 」应按原顺序命中三条，清空恢复四条，不跨项目。
+沿用当前技术栈，先在回答里给出可复制的搜索栏、列表和空态，说明键盘、窄屏、深浅色与密度怎么验。不要写盘。
+```
+
+配合使用时，先从 OAS Skills 的 ROUTER.md 选开发或评审，再对照 OAS Standards 的 guides/manual.md 验收。页面只做内存扫描，拟议索引未实现。
+
+本地预览使用随包文件。下文克隆命令仅用于获取公开基线，新增入口与示例以实际所选版本为准。
+
+## 试搜一次历史会话
+
+下载仓库后，直接用浏览器打开 [examples/sessions/index.html](examples/sessions/index.html)。默认搜索「检索」，三个标题命中。《整理周报》只在正文提到这个词，清空后才会出现。点标题查看审阅内容，按 Esc 关闭。点搜索框内的 × 清空，或切换项目、收藏、排序、深色和紧凑模式。
+
+把下面的代码保存到与 `oas.css` 同级的 HTML 文件，打开即可看到搜索框。组件样式限定在 `.oas` 容器内，无需框架或运行时依赖。过滤、选中状态和数据由应用管理，可参考[带过滤逻辑的最小页](examples/minimal/index.html)。
+
+```html
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>历史会话</title>
+<link rel="stylesheet" href="./oas.css">
+<main class="oas">
+  <label>按标题查找 <input class="oas-field" type="search" value="检索"></label>
+</main>
+</html>
+```
+
+## 可选工具与仓库下载
 
 下载并解压 GitHub ZIP，或在空目录运行以下命令。记下最后输出的提交 SHA，便于以后升级或回退。
 
@@ -14,7 +60,7 @@ cd oas-design
 git rev-parse HEAD
 ```
 
-用现代浏览器打开本地 [个人书签库](examples/library/index.html)，无需构建或启动服务。GitHub 上的 HTML 链接用于查看源码。
+先打开[历史会话](examples/sessions/index.html)复现首图，再用现代浏览器打开本地 [个人书签库](examples/library/index.html)，无需构建或启动服务。GitHub 上的 HTML 链接用于查看源码。
 
 1. 在 **Search by title** 输入 `CSS`，应只剩 **CSS Grid Layout**。输入域名 `developer.mozilla.org` 应为零条，因为只搜索标题。
 2. 点 × 清空查询，恢复当前分组并聚焦搜索框。试试收藏、排序、**Dark** 和 **Compact**。
@@ -23,8 +69,6 @@ git rev-parse HEAD
 刷新会重置更改。Assistant 只在当前页面检索标题，点击书签链接会打开外站。
 
 [桌面预览](docs/desktop.png) · [手机预览](docs/mobile.png) · [最小搜索页](examples/minimal/index.html)
-
-![个人书签库的桌面工作台](docs/desktop.png)
 
 ## 引入与配置 / Integrate and configure
 
@@ -101,7 +145,7 @@ cd oas-design
 git rev-parse HEAD
 ```
 
-Open [Bookmark Library](examples/library/index.html) locally in a modern browser without a build or server. Search for `CSS` to find CSS Grid Layout alone. The hostname `developer.mozilla.org` returns no titles. Clear restores the group and focuses search. Try starring, sorting, Dark and Compact. Tab to Add bookmark, press Enter and then Escape to check focus return. If Safari on macOS skips buttons, try Option+Tab. Reload resets changes. Assistant searches in memory. Bookmark links open external sites.
+Try the [session search demo](examples/sessions/index.html) with synthetic Chinese titles. Open [Bookmark Library](examples/library/index.html) locally in a modern browser without a build or server. Search for `CSS` to find CSS Grid Layout alone. The hostname `developer.mozilla.org` returns no titles. Clear restores the group and focuses search. Try starring, sorting, Dark and Compact. Tab to Add bookmark, press Enter and then Escape to check focus return. If Safari on macOS skips buttons, try Option+Tab. Reload resets changes. Assistant searches in memory. Bookmark links open external sites.
 
 [Desktop](docs/desktop.png) · [Mobile](docs/mobile.png) · [Minimal example](examples/minimal/index.html)
 
@@ -163,3 +207,9 @@ Include the full LICENSE alongside bundled or minified CSS. This grant excludes
 third-party dependencies and your own downstream work.
 
 [Chinese reference translation](docs/LICENSE.zh-CN.md) is optional. The English original governs. [返回简体中文](#oas-design)
+
+## Offline rehearsal
+
+Use this repository alone. No Python, network or client installation is needed for the manual path. Keep the license, pin a full revision or manifest digest and respect host rules. Read-only planning stops before assignment. A small local fix may be self-checked if allowed. Unknown risk or a permission change requires independent read-only review and separate acceptance. In project A, title search for 检索 returns the first three sessions. Full text adds 整理周报. Denied project B yields no metadata. Preserve the failed C1 evidence and review C2 again. Stop on missing evidence or authority. These examples simulate roles and cannot enforce access.
+
+[Open the local example](examples/workbench/index.html).

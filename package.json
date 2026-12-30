@@ -6,7 +6,9 @@
   "files": [
     "oas.css",
     "examples",
-    "docs"
+    "docs",
+    "AGENTS.md",
+    "DESIGN.md"
   ],
   "style": "oas.css"
 }
